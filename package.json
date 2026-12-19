@@ -3,7 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "tsx quickstart.ts",
+    "start": "tsx src/index.ts",
+    "preflight": "tsx src/index.ts --preflight",
+    "once": "tsx src/index.ts --once",
+    "chaos": "tsx src/index.ts --chaos",
     "test": "vitest run",
     "build": "tsc",
     "typecheck": "tsc --noEmit",
