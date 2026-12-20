@@ -345,6 +345,14 @@ const isDirectRun =
 if (isDirectRun) {
   main().catch((err) => {
     logger.error(`Fatal error in main: ${err.message}`);
-    process.exit(1);
+    try {
+      const state = loadState();
+      state.timeline.push({ timestamp: new Date().toISOString(), event: `FATAL_ERROR: ${err.message}` });
+      generateMorningReport(state);
+    } catch {}
+    // Allow pending logs/handles to flush gracefully before exiting
+    setTimeout(() => {
+      process.exit(1);
+    }, 500);
   });
 }

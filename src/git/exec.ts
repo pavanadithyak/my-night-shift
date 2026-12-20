@@ -25,7 +25,7 @@ export function execCommand(command: string, args: string[], options: ExecOption
       cwd,
       env,
       windowsHide: true,
-      shell: true,
+      shell: process.platform === "win32",
       ...options,
     });
 

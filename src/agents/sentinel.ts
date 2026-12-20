@@ -5,6 +5,47 @@ import { execCommand } from "../git/exec.js";
 import { logger } from "../logger.js";
 import { checkExistingPr } from "../git/worktree.js";
 
+// Try importing omega-memory safely with local fallback
+let rememberFailure: (repo: string, ruleKey: string) => void = () => {};
+let getQuarantinedRules: (repo: string) => Set<string> = () => new Set();
+
+try {
+  // @ts-ignore
+  const omegaMemory = await import("@future-agi/omega-memory");
+  if (omegaMemory && typeof omegaMemory.recordFailure === "function") {
+    rememberFailure = (repo, ruleKey) => omegaMemory.recordFailure(repo, ruleKey);
+  }
+  if (omegaMemory && typeof omegaMemory.getQuarantinedRules === "function") {
+    getQuarantinedRules = (repo) => new Set(omegaMemory.getQuarantinedRules(repo) || []);
+  }
+} catch {
+  // Local fallback persistence for quarantined rules in state/quarantine.json
+  const quarantinePath = path.resolve("state", "quarantine.json");
+  rememberFailure = (repo, ruleKey) => {
+    try {
+      if (!fs.existsSync("state")) fs.mkdirSync("state", { recursive: true });
+      let data: Record<string, string[]> = {};
+      if (fs.existsSync(quarantinePath)) {
+        data = JSON.parse(fs.readFileSync(quarantinePath, "utf8"));
+      }
+      data[repo] = data[repo] || [];
+      if (!data[repo].includes(ruleKey)) data[repo].push(ruleKey);
+      fs.writeFileSync(quarantinePath, JSON.stringify(data, null, 2), "utf8");
+    } catch {}
+  };
+  getQuarantinedRules = (repo) => {
+    try {
+      if (fs.existsSync(quarantinePath)) {
+        const data = JSON.parse(fs.readFileSync(quarantinePath, "utf8"));
+        return new Set(data[repo] || []);
+      }
+    } catch {}
+    return new Set();
+  };
+}
+
+export { rememberFailure, getQuarantinedRules };
+
 export interface SonarIssue {
   key: string;
   rule: string;
@@ -149,8 +190,8 @@ export async function scanAndRankTasks(targetRepoPath: string): Promise<TaskItem
   const churnMap = await getGitChurn(targetRepoPath);
   const sonarIssues = await fetchSonarIssues();
 
-  // Load quarantine / rules from omega memory if any (simulated via file or config check)
-  const quarantinedRules = new Set<string>();
+  const config = loadConfig();
+  const quarantinedRules = getQuarantinedRules(config.targetRepo);
 
   for (const issue of sonarIssues) {
     if (quarantinedRules.has(issue.rule)) {
