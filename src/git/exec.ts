@@ -1,4 +1,5 @@
 import { spawn, type SpawnOptions } from "node:child_process";
+import path from "node:path";
 import { logger } from "../logger.js";
 
 export interface ExecResult {
@@ -46,8 +47,10 @@ export function execCommand(command: string, args: string[], options: ExecOption
       logger.error(`Command timed out after ${timeoutMs}ms: ${command} ${args.join(" ")}`);
       
       if (child.pid) {
-        // Kill Windows process tree robustly using taskkill
-        const killer = spawn("taskkill", ["/PID", child.pid.toString(), "/T", "/F"], { windowsHide: true });
+        // Kill Windows process tree robustly using fully qualified system path or taskkill
+        const systemRoot = process.env.SystemRoot || "C:\\Windows";
+        const taskkillPath = path.join(systemRoot, "System32", "taskkill.exe");
+        const killer = spawn(taskkillPath, ["/PID", child.pid.toString(), "/T", "/F"], { windowsHide: true });
         killer.on("error", (err) => {
           logger.error(`Failed to execute taskkill for PID ${child.pid}: ${err.message}`);
         });

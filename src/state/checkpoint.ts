@@ -65,7 +65,7 @@ export class CheckpointManager {
     };
 
     const jsonString = JSON.stringify(checkpointData, null, 2);
-    const tempFileName = path.join(this.stateDir, `checkpoint.json.tmp.${process.pid}.${Math.random().toString(36).slice(2)}`);
+    const tempFileName = path.join(this.stateDir, `checkpoint.json.tmp.${process.pid}.${crypto.randomBytes(6).toString("hex")}`);
 
     // Write temp file, fsync, close, then rename with retry loop for Windows EPERM / EBUSY / EACCES
     let fd: number | null = null;
