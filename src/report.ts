@@ -32,7 +32,7 @@ Generated at: ${new Date().toISOString()}
 |-----------------------|--------------------|-------------|
 | **Code Surgery & Edits** | **Tirion** | Precision code fixes and minimal edits via \`quickstart.ts\` / LLM agent |
 | **Orchestration & State** | **Omega** | Supervisor loops, lock management, atomic checkpoints, state persistence |
-| **Circuit Breaker & Memory** | **Omega / `@future-agi/omega-memory`** | Error tracking, quarantined rules and exponential backoff retry management |
+| **Circuit Breaker & Memory** | **Omega / omega-memory** | Error tracking, quarantined rules and exponential backoff retry management |
 | **SonarQube Analysis** | **REST API (SonarQube Cloud EU)** | Queried directly via REST API because Vortex is disabled on the Free tier |
 
 ## 2. Cycle Timeline & Recovered Events
@@ -48,7 +48,7 @@ ${timelineRows}
 |---------|-----------|-------|-------------------|
 ${prLedgerRows}
 
-## 4. `NEEDS_HUMAN` Queue
+## 4. \`NEEDS_HUMAN\` Queue
 
 | Task ID | Title | Failure Reason / Blocker |
 |---------|-------|-------------------------|
