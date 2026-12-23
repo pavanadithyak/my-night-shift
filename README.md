@@ -1,4 +1,4 @@
-# Night Shift
+﻿# Night Shift
 
 Autonomous overnight multi-agent code remediation system powered by **Tirion**, **Omega**, and **SonarQube Cloud EU**.
 
@@ -50,3 +50,14 @@ Night Shift operates via an autonomous 3-agent pipeline coordinated by Omega and
 - PR State Export: [docs/nightshift-snapshot/prs.json](docs/nightshift-snapshot/prs.json)
 - Morning Report: [docs/nightshift-snapshot/MORNING_REPORT.md](docs/nightshift-snapshot/MORNING_REPORT.md)
 - SonarCloud Gate Note: Both `typescript:S2245` PRs (#3 and #4) on `nightshift-target` were closed without merging, so `main` retains the 2 open findings and a failed quality gate.
+
+<!-- NIGHTSHIFT_SUBMISSION_STATUS -->
+## Telemetry Viewer & Quality Gate Status
+- Interactive Viewer (GitHub Pages): https://pavanadithyak.github.io/my-night-shift/
+- Direct Viewer Path: https://pavanadithyak.github.io/my-night-shift/nightshift-viewer/viewer.html
+- Snapshot Summary: [docs/nightshift-snapshot/snapshot-summary.json](docs/nightshift-snapshot/snapshot-summary.json)
+- PR State Export: [docs/nightshift-snapshot/prs.json](docs/nightshift-snapshot/prs.json)
+- Morning Report: [docs/nightshift-snapshot/MORNING_REPORT.md](docs/nightshift-snapshot/MORNING_REPORT.md)
+- SonarCloud Gate (pavanadithyak_nightshift-target): Earlier remediation PRs (#3 and #4) were closed without merging; PR #5 (fix/s2245-crypto-randomvalues, 0a9671f) is now merged into main to remediate the two typescript:S2245 hotspots in src/auth.ts and src/demo-hotspots.ts (verify **Passed** on SonarCloud Overview).
+<!-- /NIGHTSHIFT_SUBMISSION_STATUS -->
+
