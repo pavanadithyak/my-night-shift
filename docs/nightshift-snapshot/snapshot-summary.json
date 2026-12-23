@@ -1,0 +1,22 @@
+﻿{
+    "exportedAtIst":  "2026-12-23 18:49:22 +05:30",
+    "repo":  "pavanadithyak/nightshift-target",
+    "projectKey":  "pavanadithyak_nightshift-target",
+    "logLineCount":  1989,
+    "issues":  [
+                   {
+                       "branch":  "nightshift/fix-sonar-aakxvawi34",
+                       "rule":  "typescript:S2245",
+                       "key":  "AaKXvAwi34G3YdtjNoOE",
+                       "pr":  3,
+                       "file":  "src/auth.ts"
+                   },
+                   {
+                       "branch":  "nightshift/fix-sonar-aakhzz7sdr",
+                       "rule":  "typescript:S2245",
+                       "key":  "AaKhzZ7SdRLvphnYlWIr",
+                       "pr":  4,
+                       "file":  "src/demo-hotspots.ts"
+                   }
+               ]
+}
