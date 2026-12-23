@@ -43,3 +43,10 @@ Night Shift operates via an autonomous 3-agent pipeline coordinated by Omega and
 
 - **Morning Report**: Generated at `runs/MORNING_REPORT.md` after each cycle.
 - **State & Checkpoints**: Persisted in `state/` (gitignored).
+
+## Telemetry Viewer & Post-Run Evidence
+- Interactive Viewer (GitHub Pages): https://pavanadithyak.github.io/my-night-shift/nightshift-viewer/viewer.html
+- Snapshot Summary: [docs/nightshift-snapshot/snapshot-summary.json](docs/nightshift-snapshot/snapshot-summary.json)
+- PR State Export: [docs/nightshift-snapshot/prs.json](docs/nightshift-snapshot/prs.json)
+- Morning Report: [docs/nightshift-snapshot/MORNING_REPORT.md](docs/nightshift-snapshot/MORNING_REPORT.md)
+- SonarCloud Gate Note: Both `typescript:S2245` PRs (#3 and #4) on `nightshift-target` were closed without merging, so `main` retains the 2 open findings and a failed quality gate.
