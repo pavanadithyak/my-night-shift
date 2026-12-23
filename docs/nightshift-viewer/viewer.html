@@ -1,9 +1,9 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Night Shift · Telemetry Viewer</title>
+<title>Night Shift Â· Telemetry Viewer</title>
 <meta name="claude:search" content="Dashboard for reading agent crew logs. Drag graph nodes, trace the agent, filter JSONL events and check pull request status. Navy page with yellow headings and shadows.">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Caveat:wght@600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -106,7 +106,7 @@ header{box-shadow:0 5px 0 #e8d56a}
 <body>
 <div id="app">
 <header>
-  <div class="brand"><h1>Night Shift</h1><span>Sentinel · Surgeon · Auditor · Vellum Telemetry</span></div>
+  <div class="brand"><h1>Night Shift</h1><span>Sentinel Â· Surgeon Â· Auditor Â· Vellum Telemetry</span></div>
   <div class="top-actions">
     <label class="file-btn">Upload .jsonl / prs.json<input id="fileInput" type="file" accept=".jsonl,.json,.log,.txt" hidden></label>
     <button class="btn" id="loadSampleBtn" type="button">Load Sample</button>
@@ -124,7 +124,7 @@ header{box-shadow:0 5px 0 #e8d56a}
     </div>
     <div class="graph-wrap">
       <div class="graph-hud">
-        <div class="chip">Drag nodes · Click for popup · <span id="roleCounts"></span></div>
+        <div class="chip">Drag nodes Â· Click for popup Â· <span id="roleCounts"></span></div>
         <div class="hud-right">
           <span class="chip" id="traceStatus" hidden></span>
           <button class="btn" id="traceBtn" type="button">Trace Agent: OFF</button>
@@ -151,16 +151,16 @@ header{box-shadow:0 5px 0 #e8d56a}
   <section class="right-col">
     <div class="pr-grid">
       <div class="mat-card">
-        <div class="cap">PR #3 · Target Issue</div>
+        <div class="cap">PR #3 Â· Target Issue</div>
         <h3>nightshift/fix-sonar-aakxvawi34</h3>
-        <div class="mono">AaKXvAwi34G3YdtjNoOE · src/auth.ts · S2245</div>
+        <div class="mono">AaKXvAwi34G3YdtjNoOE Â· src/auth.ts Â· S2245</div>
         <div class="pr-foot"><a href="https://github.com/pavanadithyak/nightshift-target/pull/3" target="_blank" rel="noreferrer">View PR #3</a><span class="status" id="status3">Checking</span></div>
         <div class="checked" id="checked3">Not checked yet</div>
       </div>
       <div class="mat-card">
-        <div class="cap">PR #4 · Demo Hotspot</div>
+        <div class="cap">PR #4 Â· Demo Hotspot</div>
         <h3>nightshift/fix-sonar-aakhzz7sdr</h3>
-        <div class="mono">AaKhzZ7SdRLvphnYlWIr · src/demo-hotspots.ts · S2245</div>
+        <div class="mono">AaKhzZ7SdRLvphnYlWIr Â· src/demo-hotspots.ts Â· S2245</div>
         <div class="pr-foot"><a href="https://github.com/pavanadithyak/nightshift-target/pull/4" target="_blank" rel="noreferrer">View PR #4</a><span class="status" id="status4">Checking</span></div>
         <div class="checked" id="checked4">Not checked yet</div>
       </div>
@@ -169,11 +169,11 @@ header{box-shadow:0 5px 0 #e8d56a}
     <div class="panel">
       <div class="cap">JSONL Ingest &amp; Filters</div>
       <div class="filters">
-        <select id="roleFilter"><option value="ALL">All Roles</option><option value="SENTINEL">Sentinel</option><option value="SURGEON">Surgeon</option><option value="AUDITOR">Auditor</option><option value="SYSTEM">System / Git</option></select>
-        <select id="levelFilter"><option value="ALL">All Levels</option><option>INFO</option><option>WARN</option><option>ERROR</option><option>DEBUG</option></select>
-        <input id="searchInput" type="search" placeholder="Filter issue key, branch, message...">
+        <select id="roleFilter" aria-label="Filter by agent role"><option value="ALL">All Roles</option><option value="SENTINEL">Sentinel</option><option value="SURGEON">Surgeon</option><option value="AUDITOR">Auditor</option><option value="SYSTEM">System / Git</option></select>
+        <select id="levelFilter" aria-label="Filter by log level"><option value="ALL">All Levels</option><option>INFO</option><option>WARN</option><option>ERROR</option><option>DEBUG</option></select>
+        <input id="searchInput" type="search" aria-label="Filter telemetry events" placeholder="Filter issue key, branch, message...">
       </div>
-      <textarea id="rawInput" placeholder="Paste nightshift.jsonl lines here or upload a file..."></textarea>
+      <textarea id="rawInput" aria-label="JSONL telemetry input" placeholder="Paste nightshift.jsonl lines here or upload a file..."></textarea>
     </div>
     <div class="panel table-card">
       <div class="cap">Parsed Telemetry Events</div>
@@ -205,8 +205,8 @@ header{box-shadow:0 5px 0 #e8d56a}
     {id:"sentinel",label:"Sentinel",sub:"poll + dedup",x:265,y:215,w:175,h:68,kind:"role",role:"SENTINEL",desc:"Fetches origin, checks gh pr list --head for nightshift/fix-sonar-*, and skips existing PRs."},
     {id:"surgeon",label:"Surgeon",sub:"git worktree patch",x:500,y:125,w:180,h:68,kind:"role",role:"SURGEON",desc:"Applies atomic remediation in isolated worktrees using globalThis.crypto.getRandomValues."},
     {id:"auditor",label:"Auditor",sub:"build + scope gate",x:500,y:315,w:180,h:68,kind:"role",role:"AUDITOR",desc:"Verifies exit codes, build cleanliness, and diff scope before publishing PRs."},
-    {id:"pr3",label:"PR #3",sub:"src/auth.ts",x:745,y:115,w:145,h:64,kind:"sink",pr:3,desc:"nightshift/fix-sonar-aakxvawi34 · AaKXvAwi34G3YdtjNoOE"},
-    {id:"pr4",label:"PR #4",sub:"src/demo-hotspots.ts",x:745,y:315,w:145,h:64,kind:"sink",pr:4,desc:"nightshift/fix-sonar-aakhzz7sdr · AaKhzZ7SdRLvphnYlWIr"}
+    {id:"pr3",label:"PR #3",sub:"src/auth.ts",x:745,y:115,w:145,h:64,kind:"sink",pr:3,desc:"nightshift/fix-sonar-aakxvawi34 Â· AaKXvAwi34G3YdtjNoOE"},
+    {id:"pr4",label:"PR #4",sub:"src/demo-hotspots.ts",x:745,y:315,w:145,h:64,kind:"sink",pr:4,desc:"nightshift/fix-sonar-aakhzz7sdr Â· AaKhzZ7SdRLvphnYlWIr"}
   ];
   const EDGES = [["sonar","sentinel"],["sentinel","surgeon"],["sentinel","auditor"],["surgeon","pr3"],["auditor","pr4"]];
 
@@ -215,7 +215,7 @@ header{box-shadow:0 5px 0 #e8d56a}
   const prState = {3:"Checking",4:"Checking"}, lastOk = {};
   const svg = $("graph"), popup = $("nodePopup"), bob = $("tracerBob");
   const node = id => nodes.find(n => n.id === id);
-  const title = n => n.pr ? `${n.label} · ${prState[n.pr]}` : n.label;
+  const title = n => n.pr ? `${n.label} Â· ${prState[n.pr]}` : n.label;
   const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
   function renderGraph(){
@@ -240,7 +240,7 @@ header{box-shadow:0 5px 0 #e8d56a}
     $("popTitle").textContent = title(n);
     $("popBody").textContent = n.desc;
     const count = n.role ? parsedRows.filter(r => r.role === n.role).length : parsedRows.length;
-    $("popMeta").textContent = `events matched: ${count} · pos (${Math.round(n.x)}, ${Math.round(n.y)})`;
+    $("popMeta").textContent = `events matched: ${count} Â· pos (${Math.round(n.x)}, ${Math.round(n.y)})`;
     popup.classList.add("open");
     renderGraph();
   }
@@ -286,7 +286,7 @@ header{box-shadow:0 5px 0 #e8d56a}
       const x1 = na.x+na.w, y1 = na.y+na.h/2, u = t/25;
       bob.setAttribute("cx", x1+(nb.x-x1)*u);
       bob.setAttribute("cy", y1+(nb.y+nb.h/2-y1)*u);
-      $("traceStatus").textContent = `tracing ${a} → ${b}`;
+      $("traceStatus").textContent = `tracing ${a} â†’ ${b}`;
       renderGraph();
       if(++t > 25){ t = 0; step++; }
     }, 36);
@@ -318,7 +318,7 @@ header{box-shadow:0 5px 0 #e8d56a}
       setStatus(num, s, s.toLowerCase(), "Last checked " + lastOk[num]);
     } catch(err) {
       const why = err.message.startsWith("GitHub") ? err.message : "Could not reach GitHub";
-      setStatus(num, "Unknown", "", why + (lastOk[num] ? ` · last success ${lastOk[num]}` : ""));
+      setStatus(num, "Unknown", "", why + (lastOk[num] ? ` Â· last success ${lastOk[num]}` : ""));
     }
   }
   async function refreshPRs(){
@@ -349,7 +349,7 @@ header{box-shadow:0 5px 0 #e8d56a}
       const raw = String(item.mergedAt || item.merged_at ? "merged" : item.state || "").toLowerCase();
       if(!["open","closed","merged"].includes(raw)) return;
       const s = raw[0].toUpperCase() + raw.slice(1);
-      setStatus(num, "File · " + s, raw, "Imported from prs.json " + new Date().toLocaleTimeString() + " · not live");
+      setStatus(num, "File Â· " + s, raw, "Imported from prs.json " + new Date().toLocaleTimeString() + " Â· not live");
       applied++;
     });
     if(applied){ stopAuto(); renderGraph(); }
@@ -383,7 +383,7 @@ header{box-shadow:0 5px 0 #e8d56a}
     $("kpiSkips").textContent = count(isSkip);
     $("kpiSleeps").textContent = count(r => r.message.toLowerCase().includes("sleeping for"));
     $("kpiErrs").textContent = count(isErr);
-    $("roleCounts").textContent = `Sentinel: ${count(r=>r.role==="SENTINEL")} · Surgeon: ${count(r=>r.role==="SURGEON")} · Auditor: ${count(r=>r.role==="AUDITOR")}`;
+    $("roleCounts").textContent = `Sentinel: ${count(r=>r.role==="SENTINEL")} Â· Surgeon: ${count(r=>r.role==="SURGEON")} Â· Auditor: ${count(r=>r.role==="AUDITOR")}`;
     $("logBody").innerHTML = parsedRows.filter(r =>
       (roleF === "ALL" || r.role === roleF) && (lvlF === "ALL" || r.level === lvlF) &&
       (!q || r.message.toLowerCase().includes(q) || r.timestamp.toLowerCase().includes(q))
@@ -415,3 +415,4 @@ header{box-shadow:0 5px 0 #e8d56a}
 </script>
 </body>
 </html>
+
