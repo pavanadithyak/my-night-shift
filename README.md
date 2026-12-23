@@ -58,6 +58,8 @@ Night Shift operates via an autonomous 3-agent pipeline coordinated by Omega and
 - Snapshot Summary: [docs/nightshift-snapshot/snapshot-summary.json](docs/nightshift-snapshot/snapshot-summary.json)
 - PR State Export: [docs/nightshift-snapshot/prs.json](docs/nightshift-snapshot/prs.json)
 - Morning Report: [docs/nightshift-snapshot/MORNING_REPORT.md](docs/nightshift-snapshot/MORNING_REPORT.md)
-- SonarCloud Gate (pavanadithyak_nightshift-target): Earlier remediation PRs (#3 and #4) were closed without merging; PR #5 (fix/s2245-crypto-randomvalues, 0a9671f) is now merged into main to remediate the two typescript:S2245 hotspots in src/auth.ts and src/demo-hotspots.ts (verify **Passed** on SonarCloud Overview).
+- SonarCloud Gate (pavanadithyak_my-night-shift): Quality Gate: Passed on main (commit c67045c, accessibility labels added to docs/nightshift-viewer/viewer.html).
+- Remediation Target (pavanadithyak_nightshift-target): Earlier PRs (#3 and #4) were closed without merging; PR #5 (fix/s2245-crypto-randomvalues, commit 0a9671f) is merged into main to remediate the two typescript:S2245 hotspots in src/auth.ts and src/demo-hotspots.ts.
 <!-- /NIGHTSHIFT_SUBMISSION_STATUS -->
+
 
